@@ -1,0 +1,59 @@
+{
+  "name": "dsh-access-manager",
+  "version": "1.7.1",
+  "description": "DeepSeek Harness 访问管理插件：可见、可控、可审计的访问面 —— IP 白/黑名单、前置反代公网开关、多用户分级权限与 Basic 认证、审计日志。",
+  "type": "module",
+  "main": "lib/index.js",
+  "scripts": {
+    "test": "node tests/host-smoke.mjs && node tests/proxy-smoke.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "DESIGN.md",
+    "UI_DESIGN.md"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "access-control",
+    "remote-access",
+    "plugin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "dependencies": {
+    "schemastery": "^3.18.0"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NAMER80/dsh-access-manager.git"
+  },
+  "homepage": "https://github.com/NAMER80/dsh-access-manager#readme",
+  "bugs": {
+    "url": "https://github.com/NAMER80/dsh-access-manager/issues"
+  }
+}

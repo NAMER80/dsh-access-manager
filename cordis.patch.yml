@@ -1,0 +1,6 @@
+# dsh-access-manager 组合包层：安装本 bundle 时插入插件行。
+# 单行即可同时挂载 host 半边（lib/index.js）与 browser 半边（lib/client.js）：
+# dsh-client-modules 会扫描声明了 `dsh.client` 的包，并从 exports["./client"] 解析浏览器半边。
+- insert:
+    - id: dsh-access-manager
+      name: 'dsh-access-manager'
